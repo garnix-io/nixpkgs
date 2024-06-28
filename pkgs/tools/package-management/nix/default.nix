@@ -20,6 +20,7 @@ let
     patches = (drv.patches or [ ]) ++ [
       # Part of the GC solution in https://github.com/NixOS/nix/pull/4944
       ./patches/boehmgc-coroutine-sp-fallback.patch
+      ./patches/boehmgc-abort-on-linked-list-cycles.patch
     ];
   });
 

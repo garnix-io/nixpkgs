@@ -1,0 +1,26 @@
+From dc8e10792fdd9ad9074709c9fddf6a93a48bf8df Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?S=C3=B6nke=20Hahn?= <soenkehahn@gmail.com>
+Date: Fri, 28 Jun 2024 17:07:08 -0400
+Subject: [PATCH] Mess things up
+
+---
+ mark_rts.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/mark_rts.c b/mark_rts.c
+index 0428d576..d37de47d 100644
+--- a/mark_rts.c
++++ b/mark_rts.c
+@@ -130,6 +130,9 @@ int GC_no_dls = 0;      /* Register dynamic library data segments.      */
+ 
+     while (p != 0) {
+         if (p -> r_start == (ptr_t)b) return(p);
++        if (p == p -> r_next) {
++          ABORT("boehmgc: invariant broken: cyclical linked list");
++        }
+         p = p -> r_next;
+     }
+     return NULL;
+-- 
+2.40.1
+
