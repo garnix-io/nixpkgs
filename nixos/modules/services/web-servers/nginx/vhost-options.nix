@@ -151,6 +151,16 @@ with lib;
       '';
     };
 
+    acmeFallbackExtraConfig = mkOption {
+      type = types.nullOr types.str;
+      default = ''
+        proxy_set_header Host $host;
+      '';
+      description = ''
+        Extra configuration to set in the named acme-fallback location block.
+      '';
+    };
+
     addSSL = mkOption {
       type = types.bool;
       default = false;

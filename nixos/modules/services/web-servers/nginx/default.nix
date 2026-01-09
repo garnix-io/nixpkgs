@@ -442,7 +442,7 @@ let
                   auth_basic off;
                   auth_request off;
                   proxy_pass http://${vhost.acmeFallbackHost};
-                  proxy_set_header Host $host;
+                  ${lib.optionalString (vhost.acmeFallbackExtraConfig != null) vhost.acmeFallbackExtraConfig}
                 }
               ''}
             '';
